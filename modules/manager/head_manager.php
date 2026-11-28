@@ -1,5 +1,5 @@
 <?php
-   $idmodule=0;
-   include("../../global/header.php");
-   include("c_module.php");
+   $idmodule = 0;
+   require_once("../../global/header.php");
+   require_once("c_module.php");
 ?>
