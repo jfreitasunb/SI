@@ -1,8 +1,8 @@
 # Credenciais do banco (nunca versionar)
-global/db_config.php
+#global/db_config.php
 
 # Variaveis de ambiente do Docker (nunca versionar)
-.env
+#.env
 
 # Dumps do banco (dados reais; nunca versionar)
 *_dump.sql
