@@ -62,8 +62,8 @@ else list($query, $query__p) = array("select * from users where coduser=?", arra
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
   </header>
   <body>
-  <table class=big>
   <form method=POST name="utilisateur" action='add_user3.php' onsubmit="return verif_pass();">
+  <table class=big>
   <tr>
       <td class=header align=center colspan=2>
         <h1>Cria&ccedil;&atilde;o de conta de usu&aacute;rio</h1><br>Informa&ccedil;&otilde;es sobre a conta
@@ -520,8 +520,8 @@ echo $query_credencia;
     <input type=hidden name='coduser' value="<?php echo h(isset($coduser) ? $coduser : '') ?>"> 
     <input type=hidden name='status_usuario' value="<?php echo h(isset($_POST['status_usuario']) ? $_POST['status_usuario'] : '') ?>" >
     <input type=hidden name='tipo_contrato' value="<?php echo h(isset($_POST['tipo_contrato']) ? $_POST['tipo_contrato'] : '') ?>" >
-  </form>
   </table>
+  </form>
   </body>
 </html>
 <?php

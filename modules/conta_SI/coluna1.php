@@ -1,69 +1,70 @@
 <?php
   require("head_conta_SI.php");
-?>
 
-<html>
-  <header>
-    <link type="text/css" rel="stylesheet" href="../../global/grafic.css">
-    <script language="JavaScript" src="navig_js.js"></script>
-    <script language=javascript src="formu.js"></script>
-    <script language="javascript">
-      var utilisateurs = new Array();
-      var i = 0;
-    </script>
-    <script language=javascript src="formu.js">
-    </script>
-  </header>  
-<base target="coluna2">
-<body >
-  <table class=big>
-  <form method="POST" name="utilisateur" action="coluna2.php"> 
-    <tr><td><table align=center class=form><tr>
-          <td class=header align=center colspan=2>Selecione um usu&aacute;rio: </td></tr>
-        <tr><td>
-<?php
-     $query="select ad.login, u.* from users u, admin ad where u.coduser=ad.coduser and ad.login<>'root' order by u.name"; $query__p = array();
-     $result=db_query($query, $query__p);
-     $nb_enreg=db_num_rows($result);
-     $i=0;
+  $query = "select ad.login, u.coduser, u.name, u.firstname from users u, admin ad where u.coduser=ad.coduser and ad.login<>'root' order by u.name, u.firstname";
+  $result = db_query($query, array());
+  $nb_enreg = db_num_rows($result);
+  $selected_us = isset($_GET['US']) ? (string)$_GET['US'] : '';
 ?>
-            <select name='user' onchange="enregistrement_modif(utilisateurs,this.selectedIndex,nb_enreg);">>
-<?php
-            for ($i=0;$i<$nb_enreg;$i++)
-            {
-               $tab=db_fetch_array($result, $i);
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base target="coluna2">
+  <link type="text/css" rel="stylesheet" href="../../global/grafic.css?v=<?php echo (int)@filemtime(__DIR__ . '/../../global/grafic.css'); ?>">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--si-surface-muted, #f7f9fc);
+    }
 
-               $param=js_str($tab['login']); // ,'".$tab3."'".$nb_perm."'"; //tab['firstname']."','".$tab['matricul']."'";
-              $param=str_replace(CHR(10)," ",$param);
-             $param=str_replace(CHR(13)," ",$param);
-?>
-	       <script language="javascript">
-                 utilisateurs[<?php echo $i ?>] = new modif_conta(<?php echo $param ?>);
-               </script>
-<?php
+    .si-conta-toolbar {
+      min-height: 100%;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
 
-               echo "<option value='".h($tab['coduser'])."'";
-               if ($_GET['US']==$tab['coduser']) echo " selected  ";
-               echo ">".h($tab['name'])." ".h($tab['firstname'])."</option>";
-        	}
+    .si-conta-toolbar label {
+      font-weight: 600;
+      color: var(--unb-blue, #003366);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .si-conta-toolbar select {
+      min-width: 280px;
+      max-width: 460px;
+      width: 100%;
+      flex: 1 1 280px;
+    }
+  </style>
+</head>
+<body>
+  <form method="POST" name="utilisateur" action="coluna2.php" target="coluna2" class="si-conta-toolbar">
+    <label for="conta-user-select">Selecione um usuário:</label>
+    <select id="conta-user-select" name="login">
+<?php
+    for ($i = 0; $i < $nb_enreg; $i++)
+    {
+       $tab = db_fetch_array($result, $i);
+       echo "      <option value=\"" . h($tab['login']) . "\"";
+       if ($selected_us !== '' && $selected_us == (string)$tab['coduser']) {
+           echo " selected";
+       }
+       echo ">" . h(trim($tab['name'] . ' ' . $tab['firstname'])) . " (" . h($tab['login']) . ")</option>\n";
+    }
 ?>
-            </select>
-       </table>
-	<input type=hidden name='login'>
-       </td>
-     </tr>
-     <tr>
-       <td align=center>
-         <input type=submit value=Selecionar>
-       </td>
-     </tr>
+    </select>
+    <input type="submit" value="Selecionar">
   </form>
-  <script language="javascript">
-    var nb_enreg = <?php echo $nb_enreg-1 ?>;
-    enregistrement_modif(utilisateurs,i,nb_enreg);
-  </script>
-     <table>
-    </body>
+</body>
 </html>
 <?php
   db_close($idconn);

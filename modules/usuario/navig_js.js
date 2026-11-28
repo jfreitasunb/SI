@@ -46,7 +46,6 @@ function users(coduser,name,firstname,matricul,cpf,identity,phone_work,phone_hom
 	this.fim_credencia_mes = fim_credencia_mes;
 	this.fim_credencia_ano = fim_credencia_ano;
 	this.orientacao = orientacao;
-        console.log(this.orientacao);
 	}
 
 function enregistrement(tableau,i,nb_enreg)
@@ -88,8 +87,6 @@ function enregistrement(tableau,i,nb_enreg)
 		document.utilisateur.prof_orientador2.value = tableau[i].prof_orientador2;
 	        document.utilisateur.bolsista1.value = tableau[i].bolsista;
 	        document.utilisateur.situacao1.value = tableau[i].situacao;
-                // document.utilisateur.noenreg.value= "Fiche " + (i+1) + " sur " + (nb_enreg+1);
-                console.log(document)
          }
 }
 
