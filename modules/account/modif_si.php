@@ -7,7 +7,13 @@
       die(error("Acesso negado."));
   }
 
-  if ( isset($_POST['prec']) && $_POST['prec']=="si" )
+  $cu = (isset($_GET['cu']) && ctype_digit((string)$_GET['cu'])) ? (int)$_GET['cu'] : 0;
+  if ($cu <= 0) {
+      http_response_code(400);
+      die(error("Usuario invalido."));
+  }
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['prec']) && $_POST['prec']=="si" )
   {
      exige_escrita();
      $alvo_login = isset($_POST['login']) ? trim((string)$_POST['login']) : '';
@@ -18,30 +24,37 @@
      $query="select idmodule,name from module order by name"; $query__p = array();
      $result=db_query($query, $query__p);
      $count=db_num_rows($result);
-     $i=0;
-     foreach($_POST['droits'] as $arr)
-     {
-       if (!in_array((string)$arr, array('0', '1', '2'), true)) continue;
-       $tab=db_fetch_array($result,$i);
-       if (!$tab) break;
-       $query3="update permission set permission=? where login=? and idmodule=?"; $query3__p = array((int)$arr, $alvo_login, $tab['idmodule']);
-       $result3=db_query($query3, $query3__p);
-       $i+=1;
-      } 
+     if (isset($_POST['droits']) && is_array($_POST['droits'])) {
+         $i=0;
+         foreach($_POST['droits'] as $arr)
+         {
+           if (!in_array((string)$arr, array('0', '1', '2'), true)) { $i+=1; continue; }
+           $tab=db_fetch_array($result,$i);
+           if (!$tab) break;
+           $query3="update permission set permission=? where login=? and idmodule=?"; $query3__p = array((int)$arr, $alvo_login, $tab['idmodule']);
+           $result3=db_query($query3, $query3__p);
+           $i+=1;
+         }
+     }
   }
 ?>
 <html>
-  <header>
+  <head>
+    <meta charset="UTF-8">
     <link type="text/css" rel="stylesheet" href="../../global/grafic.css">
-  </header>
+  </head>
   <body>
+    <form method=POST action="modif_si.php?cu=<?php echo $cu ?>">
     <table class=big>
-    <form method=POST action="modif_si.php?cu=<?php echo h($_GET['cu']) ?>">
 <?php
-    $query4="select login from admin where coduser=?"; $query4__p = array($_GET['cu']);
+    $query4="select login from admin where coduser=?"; $query4__p = array($cu);
     $result4=db_query($query4, $query4__p);
     $count4=db_num_rows($result4);
     $tab4=db_fetch_array($result4,0);
+    if (!$tab4) {
+        http_response_code(404);
+        die(error("Conta SI nao encontrada."));
+    }
     echo "<input type='hidden' name='login' value='".h($tab4['login'])."'>"; 
 ?>
     <input type=hidden name=prec value=si>
@@ -115,8 +128,8 @@
             <input type=button value="Fechar Janela" onclick="window.close();">
           </td>
         </tr> 
-    </form>   
     </table>
+    </form>
    </body>
 </html>
 <?php

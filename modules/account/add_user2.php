@@ -1,10 +1,22 @@
 <?php
   require("head_account.php");
-   $result=db_query("select * from users where matricul=? or identity= ? or cpf=?", array($_POST['matricul'], $_POST['identity'], $_POST['cpf']));
-   $count=db_num_rows($result);
+  require_once("c_users.php");
+  if (!verif_permission(85)) {
+      http_response_code(403);
+      die(error("Acesso negado."));
+  }
+  exige_post();
+  exige_escrita();
+  $result=db_query("select * from users where matricul=? or identity= ? or cpf=?", array(
+      isset($_POST['matricul']) ? (string)$_POST['matricul'] : '',
+      isset($_POST['identity']) ? (string)$_POST['identity'] : '',
+      isset($_POST['cpf']) ? (string)$_POST['cpf'] : ''
+  ));
+  $count=db_num_rows($result);
 ?>
 <html>
-   <header>
+   <head>
+    <meta charset="UTF-8">
     <script language=javascript src="formu.js">
     </script>
     <script language=javascript>
@@ -33,10 +45,10 @@
 
     </script>
     <link type="text/css" rel="stylesheet" href="../../global/grafic.css">
-  </header>
+  </head>
   <body>
-  <table class=big>
   <form method=POST name="utilisateur" action='add_user3.php' onsubmit="return verif_pass();">
+  <table class=big>
   <tr>
       <td class=header align=center colspan=2>
         <h1>Creation de compte Utilisateur</h1><br>Renseignements sur le compte
@@ -234,9 +246,9 @@
         <input type=submit value='Record'>
       </td>
     </tr> 
-    <input type=hidden name=coduser value="<?php echo $compte->get_coduser() ?>"> 
-  </form>
+    <input type=hidden name=coduser value="<?php echo (int)$compte->get_coduser() ?>"> 
   </table>
+  </form>
   </body>
 </html>
 <?php

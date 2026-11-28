@@ -137,8 +137,9 @@ if (isset($_GET['ordena']))
 	}
 	else 
 	{
-	// Reconstruir a tabela temporaria exige POST (evita mutacao/CSRF via GET).
+	// Reconstruir a tabela temporaria exige POST e permissao de escrita (evita mutacao/CSRF via GET).
 	exige_post();
+	exige_escrita();
 	$ordena="professor";
 	$linhas=prepara_array_de_linhas($semestre,$ano);
 	}

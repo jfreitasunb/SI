@@ -54,8 +54,8 @@
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
   </header>
   <body>
-    <table class=big>
     <form method=POST name="utilisateur" action='imprime_dados_conta.php' onsubmit="return verif_pass();">
+    <table class=big>
     <tr>
       <td class=header align=center>
         <h1>Cria&ccedil;&atilde;o da conta</h1>
