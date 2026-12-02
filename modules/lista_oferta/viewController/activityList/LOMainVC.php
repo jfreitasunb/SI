@@ -65,7 +65,7 @@ class LOMainVC extends VC {
 
 		$links = new stdClass();
 		$links->lo_list_csv = LinkUT::LOListCSV($this->semester, $this->order);
-		$links->activity_list_order = LinkUT::activityListOrder($this->semester, $this->order);
+		$links->lo_list_order = LinkUT::LOListOrder($this->semester, $this->order);
 
 		$this->fillObject($tpl, $links, "url_");
 

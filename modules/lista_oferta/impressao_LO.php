@@ -103,12 +103,30 @@ if (count($grantedCreditsList)) {
 		unset($obj);
 	}
 
+	if ($order) {
+		usort($professorList, function($a, $b)
+		{
+			if ($a->credits_total == $b->credits_total) {
+				return strcmp("$a->name $a->last_name", "$b->name $b->last_name");
+			}
+		    return $a->credits_total <=> $b->credits_total;
+		});
+	}
+
 	if ($_GET && isset($_GET["csv"])) {
 		$file = "lista_de_atividade_".(int)$semester->year."_".(int)$semester->semester.".csv";
 		while (ob_get_level() > 0) { ob_end_clean(); }
 		header('Content-Type: text/csv; charset=utf-8');
 		header('Content-Disposition: attachment; filename="' . $file . '"');
 		header('X-Content-Type-Options: nosniff');
+
+		// Exporta so os professores marcados na tela (?professors=1,2,3)
+		if (isset($_GET["professors"]) && is_string($_GET["professors"])) {
+			$selectedIds = array_filter(array_map('intval', explode(",", $_GET["professors"])));
+			$professorList = array_filter($professorList, function($professor) use ($selectedIds) {
+				return in_array((int) $professor->id, $selectedIds, true);
+			});
+		}
 
 		$output = fopen('php://output', 'w');
 		fwrite($output, "\xEF\xBB\xBF");

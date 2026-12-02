@@ -62,6 +62,11 @@ class LinkUT {
 		return self::activityList($semester).$order;
 	}
 
+	static public function LOListOrder($semester, $order) {
+		$order = $order? "" : "&order";
+		return self::LOList($semester).$order;
+	}
+
 	static private function activityList($semester) {
 		$sem = $semester? "?semester=$semester->year-$semester->semester" : "";
 		return self::twoStepsLink("activity_list").$sem;

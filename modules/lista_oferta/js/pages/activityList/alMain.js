@@ -4,7 +4,8 @@
 
 $( function() {
 	$("#select").click(function() {
-		window.location.href = "./activity_list.php?semester="+$("#semester").val();
+		// Recarrega a propria pagina (activity_list.php ou impressao_LO.php)
+		window.location.href = window.location.pathname + "?semester=" + encodeURIComponent($("#semester").val());
 	});
 
 	var $toggleAll = $("#toggle_all_professors");
